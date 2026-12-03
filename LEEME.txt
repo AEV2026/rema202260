@@ -1,0 +1,12 @@
+PORTAL DE REMATRÍCULAS 2027 – PÉNSUM 202260
+VERSIÓN VISUAL INSTITUCIONAL MEJORADA
+
+Esta versión mejora el menú, portada, avisos, tarjetas, horario de prueba, preguntas frecuentes y contacto usando la paleta CAFE indicada en el manual (fucsia, verde, naranja, blanco y negro).
+
+Se conserva la programación académica integrada y la lógica JavaScript de la versión institucional anterior. El logotipo combinado Areandina/CAFE permanece como imagen de referencia sin redibujarse ni deformarse.
+
+Nota tipográfica: BrownStd se declara como primera opción porque es la familia indicada en el Manual CAFE. El archivo webfont no fue adjuntado ni se redistribuye; si no está instalada, se utiliza Arial como fuente de respaldo.
+
+Para publicar: reemplaza index.html en la raíz del repositorio GitHub y realiza Commit changes.
+
+Antes de divulgar oficialmente, solicitar aprobación de Mercadeo, según el documento Uso Responsable de la IA.
