@@ -908,6 +908,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;}}
 
+/* Resumen de asignaturas y créditos seleccionados en el horario de prueba. */
+.schedule-totals{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.schedule-totals .schedule-count,
+.schedule-totals .schedule-credits{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 12px;border-radius:6px;font-size:14px;font-weight:850;white-space:nowrap}
+.schedule-totals .schedule-count{background:#7FB536;color:#000000}
+.schedule-totals .schedule-credits{background:#f5faec;border:1px solid #7FB536;color:#000000}
+.schedule-credit-note{margin:0 0 14px;padding:14px 16px;border:1px solid rgba(127,181,54,.75);border-left:4px solid #7FB536;border-radius:6px;background:#f7fbf0;color:#000000}
+.schedule-credit-note strong{display:block;margin-bottom:4px;font-size:16px;line-height:1.45}
+.schedule-credit-note p{margin:0;font-size:15px;line-height:1.65;color:#222}
+@media(max-width:600px){
+  .schedule-totals{display:grid;grid-template-columns:1fr;width:100%}
+  .schedule-totals .schedule-count,.schedule-totals .schedule-credits{width:100%;white-space:normal;justify-content:flex-start}
+  .schedule-credit-note{padding:13px}
+  .schedule-credit-note strong{font-size:15px}
+  .schedule-credit-note p{font-size:14px;line-height:1.6}
+}
+
 </style>
   <script>
 /* Datos del portal de rematrículas. Programación cargada desde el Excel proporcionado. */
@@ -26848,10 +26865,17 @@ window.PORTAL_DATA = {
                   <p>Organiza aquí las secciones que estás considerando. Este horario te ayuda a prepararte; no registra ni reserva asignaturas.</p>
                 </div>
                 <div class="schedule-head-actions">
-                  <span class="schedule-count" id="scheduleCount">0 secciones seleccionadas</span>
+                  <div class="schedule-totals" aria-live="polite" aria-label="Resumen de asignaturas y créditos seleccionados">
+                    <span class="schedule-count" id="scheduleCount">0 asignaturas seleccionadas</span>
+                    <span class="schedule-credits" id="scheduleCredits">0 créditos seleccionados</span>
+                  </div>
                   <button class="btn btn-light btn-small" id="findAnotherFromSchedule" type="button">Buscar otra asignatura</button>
                   <button class="btn btn-light btn-small" id="clearSchedule" type="button">Vaciar horario</button>
                 </div>
+              </div>
+              <div class="schedule-credit-note">
+                <strong>Verifica tus créditos disponibles antes de inscribirte.</strong>
+                <p>El total mostrado corresponde a las asignaturas agregadas a este horario de prueba. Antes de realizar la inscripción oficial, consulta en Banner los créditos disponibles y autorizados para tu matrícula ordinaria. Este contador es informativo: no establece un límite ni confirma la autorización de créditos.</p>
               </div>
               <div class="schedule-conflicts" id="scheduleConflicts" hidden role="alert">
                 <strong>Coincidencias de horario detectadas.</strong>
@@ -27138,9 +27162,16 @@ window.PORTAL_DATA = {
       function renderSchedule(){
         const panel=$('scheduleSummary');
         const chosen=[...selectedSchedule.values()];
+        const totalCredits=chosen.reduce((total,m)=>{
+          const raw=clean(m.creditos).replace(',','.');
+          const value=Number(raw);
+          return total+(Number.isFinite(value)?value:0);
+        },0);
+        const formattedCredits=totalCredits.toLocaleString('es-CO',{maximumFractionDigits:2});
+        $('scheduleCount').textContent=chosen.length+' '+(chosen.length===1?'asignatura seleccionada':'asignaturas seleccionadas');
+        $('scheduleCredits').textContent=formattedCredits+' '+(totalCredits===1?'crédito seleccionado':'créditos seleccionados');
         panel.hidden=!chosen.length;
         if(!chosen.length){$('scheduleWeek').innerHTML='';$('scheduleConflicts').hidden=true;$('scheduleNoConflicts').hidden=true;return;}
-        $('scheduleCount').textContent=chosen.length+' '+(chosen.length===1?'sección seleccionada':'secciones seleccionadas');
 
         const getBlockInfo=m=>{
           const raw=clean(m.bloqueTexto)||clean(m.bloque);
