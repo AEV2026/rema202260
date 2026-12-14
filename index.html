@@ -920,7 +920,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   footer span{display:block;margin-top:8px;}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;}}
+    
+/* VIDEO GUÍA - ELEMENTO PRIORITARIO DEL MENÚ */
+.sidebar .nav-link.nav-link-priority {
+    background: #EAF3DE;
+    color: #24420e;
+    border-left: 5px solid #7FB536;
+    font-weight: 800;
+    border-radius: 9px;
+    margin: 5px 0 10px;
+    box-shadow: 0 3px 10px rgba(127, 181, 54, 0.16);
+}
 
+.sidebar .nav-link.nav-link-priority:hover {
+    background: #DCECCB;
+    color: #173b0b;
+    border-left-color: #5D921E;
+}
+
+/* Etiqueta de prioridad */
+.sidebar .nav-link.nav-link-priority::after {
+    content: "PRIORIDAD";
+    margin-left: auto;
+    padding: 4px 6px;
+    border-radius: 5px;
+    background: #7FB536;
+    color: #000000;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* Mantener el resaltado cuando la sección está activa */
+.sidebar .nav-link.nav-link-priority.active {
+    background: #EAF3DE;
+    color: #24420e;
+    border-left: 5px solid #7FB536;
+}
 </style>
   <script>
 /* Datos del portal de rematrículas. Programación cargada desde el Excel proporcionado. */
@@ -26721,7 +26758,7 @@ window.PORTAL_DATA = {
       <div class="nav-label">Explora el portal</div>
       <nav class="nav-list">
         <a class="nav-link active" href="#inicio"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Inicio</a>
-        <a class="nav-link" href="#video"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>Video guía</a>
+        <a class="nav-link nav-link-priority" href="#video"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>Video guía</a>
         <a class="nav-link" href="#calendario"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Calendario académico</a>
         <a class="nav-link" href="#materias"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 4.5v17M8 6h8M8 10h8"/></svg></span>Encuentra tus materias</a>
         <a class="nav-link" href="#sincronicos"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M16.5 3.8 18 2.5M7.5 3.8 6 2.5"/></svg></span>Encuentros sincrónicos 2027</a>
